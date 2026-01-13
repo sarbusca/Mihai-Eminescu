@@ -1,0 +1,613 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Perspective Literare | Sărbușcă Luca Andrei</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,700;1,700&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --ink:#1a1612;
+      --paper:#f4eee0;
+      --paper-2:#ebe3d0;
+      --accent:#5a4632;
+      --border:#d3c5ae;
+      --maxw:1380px;
+
+      /* rame (tablouri) */
+      --monk-url: url("https://commons.wikimedia.org/wiki/Special:FilePath/Caspar%20David%20Friedrich%20-%20Der%20M%C3%B6nch%20am%20Meer%20-%20Google%20Art%20Project.jpg?width=2000"); /* [web:10] */
+      --starry-url: url("https://commons.wikimedia.org/wiki/Special:FilePath/Van%20Gogh%20-%20Starry%20Night%20-%20Google%20Art%20Project.jpg?width=2000"); /* [web:58] */
+      --goya-url: url("https://commons.wikimedia.org/wiki/Special:FilePath/Francisco%20Jos%C3%A9%20de%20Goya%20y%20Lucientes%20-%20The%20sleep%20of%20reason%20produces%20monsters%20(No.%2043),%20from%20Los%20Caprichos%20-%20Google%20Art%20Project.jpg?width=2000"); /* [web:133] */
+      --hopper-url: url("https://commons.wikimedia.org/wiki/Special:FilePath/Nighthawks%20by%20Edward%20Hopper%201942.jpg?width=2000"); /* [web:170] */
+      --wanderer-url: url("https://commons.wikimedia.org/wiki/Special:FilePath/Caspar%20David%20Friedrich%20-%20Wanderer%20above%20the%20sea%20of%20fog.jpg?width=2000"); /* [web:185] */
+    }
+
+    *{ box-sizing:border-box; }
+
+    body{
+      margin:0;
+      color:var(--ink);
+      font-family:'Old Standard TT', serif;
+      background-color:#12100e;
+      background-image:url('https://www.transparenttextures.com/patterns/dark-leather.png');
+      background-attachment:fixed;
+      line-height:1.7;
+      font-size:1.15rem;
+      position:relative;
+    }
+
+    /* Insulița de text */
+    .insulita-text{
+      position:absolute;
+      top:75px;
+      left:40px;
+      width:190px;
+      z-index:150;
+      min-height:100px;
+      padding:10px 6px;
+
+      background:var(--paper);
+      background-image:url('https://www.transparenttextures.com/patterns/handmade-paper.png');
+      border:1px solid var(--border);
+      box-shadow:10px 10px 30px rgba(0,0,0,0.5);
+      text-align:center;
+    }
+
+    /* Imagine decorativă */
+    .imagine-sub{
+      position:absolute;
+      top: 40px;
+      left:-63px;
+      width:400px;
+      z-index:150;
+    }
+    .imagine-sub img{ width:100%; height:auto; display:block; }
+
+    @media (max-width:1100px){
+      .insulita-text, .imagine-sub{ display:none; }
+    }
+
+    /* Navigare */
+    nav{
+      background:rgba(18,16,14,0.98);
+      border-bottom:1px solid var(--accent);
+      padding:15px 0;
+      position:sticky;
+      top:0;
+      z-index:1000;
+    }
+    .nav-inner{
+      max-width:var(--maxw);
+      margin:0 auto;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:0 40px;
+    }
+    .logo{
+      font-family:'Playfair Display', serif;
+      color:var(--paper);
+      text-decoration:none;
+      display:flex;
+      flex-direction:column;
+      line-height:1.1;
+    }
+    .logo-main{
+      font-size:1.6rem;
+      font-weight:bold;
+      letter-spacing:1px;
+      text-transform:uppercase;
+    }
+    .logo-sub{
+      font-size:0.75rem;
+      font-style:italic;
+      opacity:0.8;
+      letter-spacing:1.5px;
+      text-align:right;
+    }
+    .nav-links a{
+      color:var(--paper-2);
+      text-decoration:none;
+      margin-left:25px;
+      font-size:0.9rem;
+      text-transform:uppercase;
+      letter-spacing:1px;
+    }
+
+    .wrap{
+      max-width:var(--maxw);
+      margin:0 auto;
+      padding:40px;
+      display:grid;
+      grid-template-columns:1fr 300px;
+      gap:50px;
+    }
+    @media (max-width:1100px){
+      .wrap{ grid-template-columns:1fr; padding:20px; }
+    }
+
+    /* distanța între zonele de text */
+    main{
+      display:flex;
+      flex-direction:column;
+      gap:70px;
+    }
+
+    /* Carduri */
+    main article, section.card{
+      background:var(--paper);
+      background-image:url('https://www.transparenttextures.com/patterns/handmade-paper.png');
+      padding:45px 55px;
+      box-shadow:10px 10px 30px rgba(0,0,0,0.5);
+      border:1px solid var(--border);
+      text-align:justify;
+      margin-bottom:0;
+
+      position:relative;
+      z-index:0;
+      overflow:visible;
+    }
+
+    /* “margini din tablou” */
+    .frame-art::before{
+      content:"";
+      position:absolute;
+      z-index:-1;
+      inset:-28px;
+
+      background-image:var(--frame-url);
+      background-size:cover;
+      background-position:center;
+      background-repeat:no-repeat;
+
+      filter:blur(1.2px) saturate(0.9) contrast(1.05);
+      opacity:0.55;
+
+      padding:24px;
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude; /* [web:43] */
+
+      border-radius:2px;
+      pointer-events:none;
+    }
+    .frame-art::after{
+      content:"";
+      position:absolute;
+      z-index:-1;
+      inset:-28px;
+      border:1px solid rgba(235,227,208,0.55);
+      border-radius:2px;
+      pointer-events:none;
+    }
+
+    /* preseturi */
+    .frame-monk{ --frame-url: var(--monk-url); }
+    .frame-starry{ --frame-url: var(--starry-url); }
+    .frame-goya{ --frame-url: var(--goya-url); }
+    .frame-hopper{ --frame-url: var(--hopper-url); }
+    .frame-wanderer{ --frame-url: var(--wanderer-url); }
+
+    h2{
+      font-family:'Playfair Display', serif;
+      font-size:2.6rem;
+      margin-top:0;
+      border-bottom:1px solid var(--border);
+      padding-bottom:15px;
+      color:var(--accent);
+    }
+    h3{
+      font-family:'Playfair Display', serif;
+      font-size:1.8rem;
+      margin-top:35px;
+      font-style:italic;
+    }
+
+    .music-block{
+      display:grid;
+      grid-template-columns:1fr 320px;
+      gap:30px;
+      align-items:center;
+      margin:30px 0;
+      text-align:left;
+    }
+    .verse-box{
+      border-left:4px solid var(--accent);
+      padding:20px 30px;
+      background:rgba(0,0,0,0.03);
+      font-style:italic;
+      font-size:1.2rem;
+      white-space:pre-line;
+    }
+    .yt-frame{
+      background:#000;
+      aspect-ratio:16/9;
+      border:5px solid var(--paper-2);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:#777;
+      font-size:0.8rem;
+    }
+
+    .manuscript{
+      background-color:#ede3d0;
+      background-image:url('https://www.transparenttextures.com/patterns/parchment.png');
+      padding:40px;
+      border:1px solid #c4b38d;
+      box-shadow: inset 0 0 40px rgba(0,0,0,0.1);
+      margin:35px 0;
+      font-size:1.1rem;
+    }
+    .dropcap::first-letter{
+      font-family:'Playfair Display', serif;
+      font-size:4.5rem;
+      float:left;
+      margin-right:12px;
+      line-height:0.8;
+      color:var(--accent);
+    }
+
+    aside .widget{
+      background:var(--paper-2);
+      padding:25px;
+      border:1px solid var(--border);
+      margin-bottom:30px;
+      box-shadow:5px 5px 15px rgba(0,0,0,0.2);
+    }
+    aside h4{
+      font-family:'Playfair Display', serif;
+      font-size:1.3rem;
+      border-bottom:1px solid var(--accent);
+      padding-bottom:10px;
+      margin-top:0;
+    }
+  }
+    .author-img {
+      width: 100%;
+      filter: sepia(0.4);
+      border: 4px solid white;
+      margin-bottom: 15px;
+    }
+
+    .news-input {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border: 1px solid var(--accent);
+      font-family: inherit;
+    }
+    .news-btn {
+      width: 100%;
+      background: var(--accent);
+      color: white;
+      border: none;
+      padding: 10px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    footer{
+      text-align:center;
+      padding:60px;
+      color:#8a7e6a;
+      font-size:0.9rem;
+      letter-spacing:1px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="insulita-text">
+    <h4 style="font-family:'Playfair Display', serif; margin:0; font-size:2rem;">#TIMP</h4>
+    <p style="font-size:0.95rem; margin:0; font-style:italic;"></p>
+  </div>
+
+  <div class="imagine-sub">
+    <img src="https://i.postimg.cc/d1Hqt27z/Chat-GPT-Image-Jan-13-2026-07-12-03-PM-removebg-preview.png" alt="Decor">
+  </div>
+
+  <nav>
+    <div class="nav-inner">
+      <a href="#" class="logo">
+        <span class="logo-main">Perspective Literare</span>
+        <span class="logo-sub">de Sărbușcă Luca Andrei</span>
+      </a>
+      <div class="nav-links">
+        <a href="#intro">Descriere</a>
+        <a href="#muzica">Muzică</a>
+        <a href="#jurnalism">Articol</a>
+        <a href="#genz">Gen Z</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="wrap">
+    <main>
+
+      <article id="intro" class="frame-art frame-monk">
+        <h2>Mihai Eminescu–Mai mult decât un poet</h2>
+        <p style="text-align: justify; text-indent: 2em;">
+  Mihai Eminescu este cunoscut, <i>sui generis</i>, drept „poetul nepereche”. Totuși, această etichetă nu surprinde întreaga complexitate a personalității sale. Eminescu nu a fost doar un creator de poezie, ci un gânditor profund, un jurnalist critic și un intelectual incomod, preocupat de marile probleme ale existenței, ale societății și ale condiției umane.
+</p>
+
+      </article>
+
+      <article id="muzica" class="frame-art frame-starry">
+         <h2>Playlist Muzical - Poezia pusă în acorduri</h2>
+        <p style="text-align: justify; text-indent: 2em;">
+Poezia lui Eminescu are ritm și muzicalitate. De aceea, poate fi pusă în dialog cu muzica clasică și contemporană, care exprimă aceleași stări existențiale.</p>
+
+       <h3>Moonlight Sonata-Ludwig van Beethoven x Scrisoarea I</h3>
+ <p style="text-align: justify; text-indent: 2em;">
+Muzicǎ: Moonlight Sonata de Ludwig van Beethoven </p>
+<p style="text-align: justify; text-indent: 2em;">
+Poezie: Scrisoarea l de Mihai Eminescu</p>
+        <div class="music-block">
+          <div class="verse-box">
+            „La-nceput, pe când ființă nu era, nici neființă,
+            Pe când totul era lipsă de viață și voință,
+            Când nu s-ascundea nimica, deși tot era ascuns...”
+
+          </div>
+          <div class="yt-frame">
+    <iframe width="400" height="200" 
+src="https://www.youtube.com/embed/4Tr0otuiQuU?si=WAGMoPmV7EMJqEHR" 
+title="YouTube video player" 
+frameborder="0" 
+allow="accelerometer; 
+autoplay; clipboard-write; e
+ncrypted-media; gyroscope; 
+picture-in-picture; web-share" 
+referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  </div>
+        </div>
+        <p style="text-align: justify; text-indent: 2em;">
+Această strofă exprimă geneza universului și ideea de infinit. Atmosfera gravă și meditativă a sonatei lui Beethoven amplifică reflecția asupra timpului și existenței, sugerând micimea omului în fata cosmosului.</p>
+
+
+<h3>Fluturi în stomac x Luceafǎrul</h3>
+<p style="text-align: justify; text-indent: 2em;">
+Fluturi în stomac de VAMA & Alexandra Cǎpitǎnescu </p>
+<p style="text-align: justify; text-indent: 2em;">
+Poezie: Luceafǎrul de Mihai Eminescu</p>
+        <div class="music-block">
+          <div class="verse-box">
+„Mǎ dor de crudul tǎu amor
+A pieptului meu coarde,
+Si ochii mari și grei mǎ dor,
+Privirea ta mǎ arde."
+
+          </div>
+              <iframe width="320" height="200" 
+src="https://www.youtube.com/embed/ouAy6YGsf1k?si=kBIMR5A_F6hfCWS3" 
+title="YouTube video player" 
+frameborder="0" 
+allow="accelerometer; 
+autoplay; clipboard-write; e
+ncrypted-media; gyroscope; 
+picture-in-picture; web-share" 
+referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        </div>
+        <p style="text-align: justify; text-indent: 2em;">
+Piesa Fluturi în stomac descrie o relație în care iubirea există, dar devine plenară și  epuizantă. Emoția de început dispare, fiind înlocuită de frustrare și distanță emotionalǎ.Aceeasi stare apare și în strofa din Luceafărul, unde iubirea nu mai aduce liniste,ci durere.În ambele texte, apropierea nu mai vindecă, ci rănește.
+</p>
+
+<h3>Holocene x Floare albastrǎ</h3>
+<p style="text-align: justify; text-indent: 2em;">
+Muzicǎ: Holocene de Bon Iver </p>
+<p style="text-align: justify; text-indent: 2em;">
+Poezie: Floare albastrǎ de Mihai Eminescu</p>
+        <div class="music-block">
+          <div class="verse-box">
+            „-Hai în codrul cu verdeatǎ,
+Und-izvoare plâng în vale,
+Stânca stǎ sǎ se prǎvale
+În prǎpastia mǎreatǎ."
+
+          </div>
+<iframe width="320" height="200" 
+src="https://www.youtube.com/embed/TWcyIpul8OE?si=Bh8KUEEqphEMOb0k" 
+title="YouTube video player" 
+frameborder="0" 
+allow="accelerometer; 
+autoplay; clipboard-write; e
+ncrypted-media; gyroscope; 
+picture-in-picture; web-share" 
+referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+
+        </div>
+        <p style="text-align: justify; text-indent: 2em;">
+Atât Holocene, cât și Floare albastră vorbesc despre nevoia de a coborî din abstract  realitatea imediată,  din gândirea filosofică  spre o existență simplă și autentică. Natura devine spatiul echilibrului interior.</p>
+
+<h3>Goldberg Variations x Glossǎ</h3>
+<p style="text-align: justify; text-indent: 2em;">
+Muzicǎ: Goldberg Variations de Johann Sebastian Bach
+ </p>
+<p style="text-align: justify; text-indent: 2em;">
+Poezie: Glossǎ de Mihai Eminescu</p>
+
+        <div class="music-block">
+          <div class="verse-box">
+           „Vreme trece, vreme vine,
+Toate-s vechi și nouǎ toate;
+Ce e rǎu și ce e bine
+Tu te-ntreabǎ si socoate."
+
+          </div>
+      <iframe width="320" height="200" 
+src="https://www.youtube.com/embed/15ezpwCHtJs?si=H0na3OOWXq3UT2vI" 
+title="YouTube video player" 
+frameborder="0" 
+allow="accelerometer; 
+autoplay; clipboard-write; e
+ncrypted-media; gyroscope; 
+picture-in-picture; web-share" 
+referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        </div>
+        <p style="text-align: justify; text-indent: 2em;">
+Rigoarea și echilibrul muzicii lui Bach reflectă mesajul filozofic al poeziei: luciditate, detasare și autocontrol într-o lume instabilǎ.
+</p>
+
+      </article>
+
+      <section class="card frame-art frame-goya" id="jurnalism">
+ <h2>Eminescu – Jurnalist, nu doar poet</h2>
+        <p style="text-align: justify; text-indent: 2em;">
+Pe lângă poezie, Mihai Eminescu a fost un jurnalist activ și incomod. Ca redactor al ziarului Timpul, el a criticat dur superficialitatea discursului politic, impostura intelectualǎ și folosirea excesivă a frazelor fǎrǎ continut.
+Un articol reprezentativ este „Frază și adevăr”, publicat la 23 decembrie 1877.
+</p>
+
+        <div class="manuscript">
+          <h3 style="margin-top:0; font-size: 1.5rem;">Frază și adevăr</h3>
+          <p style="font-style: italic; font-size: 0.9rem; margin-bottom: 20px;">Timpul, 23 decembrie 1877</p>
+          
+          <p class="dropcap">Nimic n-ar părea mai natural decât ca oamenii să ia lucrurile așa cum sunt și să nu caute în nouri ceea ce-i dinaintea nasului lor. Cu toate acestea tocmai calea contrară urmează</p>
+
+          <p style="text-align: justify; text-indent: 2em;">
+Înainte de-a da exemple din țară dăm unul din străinătate. Socialistul Bebel, în foaia sa „Volksstaat”, anul 1873, spune următorul lucru: „Sau există Dumnezeu, ș-atunci suntem trași pe sfoară, sau nu există, ș-atunci putem face ce-om pofti”. Fraza întoarsă nu va fi nici mai clară și mai cuprinzătoare de cum e. Să zicem: „Sau nu există Dumnezeu, ș-atunci suntem trași pe sfoară, sau există ș-atunci putem face ce-om pofti”.</p>
+
+          <p style="text-align: justify; text-indent: 2em;">
+Tot astfel sunt toate frazele radicalismului. Oricum le-ai întoarce, cuprinsul lor nu s-adaogă, pentru că nu-l au; ba adesea contrariul lor coprinde mai mult adevăr decât ele înșile. „Luminează-te și vei fi”. Poate contrariul e adevărat. „Fii și te vei lumina!”.</p>
+
+          <p style="text-align: justify; text-indent: 2em;">
+Căci o existență lungă și sigură va avea drept fruct al ei cunoștința, adică lumina. Tot așa-i și cu „Voiește și vei putea!”. „Să poți, și-atunci vei și voi” căci omul vrea ceea ce poate, iar când vrea ceea ce nu poate nu-i în toate mințile. Dar, fie cum o fi, cu vorbe nu-l încălzești pe nimenea și vorbe rămân toate abstracțiunile și, cu cât mai abstracte sunt, cu atât sunt curată vorbă de clacă.</p>
+         
+	<p style="text-align: justify; text-indent: 2em;">
+Dar cu asemenea cultură din gazete au început reformatorii noștri. Căci nu mai este îndoială că n-au învățat mai nimic de la străini decât să vorbească subțire, să se îmbrace subțire și să puie lumea la cale cu fraze. Cultura frazelor o puteau învăța bine din gazetele străine.</p>
+
+	<p style="text-align: justify; text-indent: 2em;">
+Oamenii scot acolo gazete în toate zilele și neavând ce spune, abstracțiunile le vin foarte bine la-ndemână, căci prin mijlocul lor poți scrie coale întregi fără să spui nimic. Să nu ne înșelăm. Beția de cuvinte din gazetele românești e numai întrecerea beției de cuvinte din cele străine. Mai puțin culți, deci având mai puține de împărtășit decât străinii, gazetarii noștri au și mai multă nevoie de gură decât de cap, dar și în străinătate lucrează în mare parte gura, fără ca crierii să știe mult despre aceasta.</p>
+
+	<p style="text-align: justify; text-indent: 2em;">
+Ci în străinătate în genere nu prea iau oamenii gazetele în serios întrucât s-atinge de partea lor intențională. Se știe că sunt făcute pentru a trezi patimele societății și a crea în public atmosfera ce-i trebuiește guvernului sau adversarilor săi spre a inaugura suirea unora și coborârea altora; în sfârșit presa nu-i cu mult mai mult decât o fabrică de fraze care cu fățărnicie omenească îmbracă interese străine de interesul adevărat al poporului.</p>
+
+<p style="text-align: justify; text-indent: 2em;">
+ăci ce este statul și ce scop are el? Nu din carte - aievea. Iasă cineva pe uliță sau la câmp și va vedea îndată ce e. Colo unul vinde, altul cumpără, unul croiește, altul coase, un al treilea bate fier[ul] până-i cald, la câmp se ară, se samănă, se seceră, colo meliță cânipa, țes, tund oi și numai în zi de sărbătoare stau mânile și lucrează creierul. Atunci se folosește omul de prisosul liber al unei vieți de muncă, merge la biserică, după aceea la horă, în sfârșit săptămâna toată e a stomahului, sărbătoarea e a creierului și a inimei. Materia vieții de stat e munca, scopul muncii bunul trai, averea, deci acestea sunt esențiale. De aceea se și vede care e răul cel mai mare: sărăcia.</p>
+
+<p style="text-align: justify; text-indent: 2em;">
+Sărăcia e izvorul a aproape tuturor relelor din lume; boala, darul beției, furtișagul, zavistuirea bunurilor altuia, traiul rău în familie, lipsa de credință, răutatea, aproape toate sunt câștigate sau prin sărăcie proprie sau, atavistic, prin sărăcia strămoșilor.</p>
+
+<p style="text-align: justify; text-indent: 2em;">
+Sărăcia trebuie luată în sensul ei adevărat. Sărac e cel ce se simte sărac, căruia îi trebuie neapărat mai mult decât are. Că este așa ne e dovadă suma de cuvinte cari însemnează relele morale prin cuvinte împrumutate sărăciei și boalei.</p>
+
+<p style="text-align: justify; text-indent: 2em;">
+Mișel, altă dată însemna sărac, azi înseamnă lipsă de calități morale. Tot astfel, „misérable” francez și „elend”, german. Odată voievozii românești dăruiau prin hrisoave pe „mișei” în înțelesul lor, astăzi mișeii în înțelesul nostru stăpânesc toată țara de la un capăt la altul. Calitățile morale ale unui popor atârnă – abstrăgând de climă și de rasă – de la starea sa economică.</p>
+
+<p style="text-align: justify; text-indent: 2em;">
+Blândețea caracteristică a poporului românesc dovedește că în trecut el a trăit economiceste mulțămit, c-au avut ce-i trebuia. Deci condiția civilizației statului este civilizația economică. A introduce formele unei civilizații străine fără ca să existe corelativul ei economic e curat muncă zadarnică. (…) </p>
+
+          <p style="text-align:right; font-weight:bold;">— Mihai Eminescu</p>
+        </div>
+<p style="text-align: justify; text-indent: 2em;">
+Prin acest articol, Eminescu demonstrează că o societate nu poate fi construită pe sloganuri și aparențe, ci pe muncă reală, stabilitate economică și valori autentice.
+ </p>
+
+      </section>
+
+
+      <article id="genz" class="frame-art frame-hopper">
+        <h2>Temele lui Eminescu,pe limbaj Gen Z</h2>
+<p style="text-align: justify; text-indent: 2em;">
+Opera lui Mihai Eminescu este adesea percepută ca fiind ,,grea" sau prea abstractă. Totuși, temele sale centrale sunt surprinzător de apropiate de problemele generației de azi. Reinterpretate în limbaj Gen Z, ele devin extrem de actuale.
+</p>
+
+        <h3>Trecerea timpului → burnout & ,,pressure to succeed"</h3>
+        <p style="text-align: justify; text-indent: 2em;">
+La Eminescu, timpul erodează idealurile, consumă visurile și transformă speranța în deziluzie. Personajul liric este conștient că nimic nu rămâne stabil, iar această luciditate devine apăsătoare.
+
+ <p style="text-align: justify; text-indent: 2em;">
+Pentru Gen Z, timpul nu mai este doar o idee filozofică, ci o cursă continuă: deadline-uri, presiunea de a reuși devreme, comparații constante. Rezultatul? Burnout, anxietate și senzația că ,,nu faci niciodată destul”, exact starea de epuizare morală prezentă în lirica eminesciană.
+
+</p>
+
+        <h3>Iubirea ideală → relații toxice & ghosting</h3>
+        <p style="text-align: justify; text-indent: 2em;">
+Eminescu construiește adesea imaginea unei iubiri absolute, perfecte, aproape imposibile. Problema apare atunci când realitatea nu se ridică la nivelul idealului, iar iubirea devine sursă de suferință.
+
+</p>
+ <p style="text-align: justify; text-indent: 2em;">În prezent, idealizarea relațiilor duce la atașamente nesănătoase, dependență emoțională sau ghosting. Așteptările nerealiste produc aceleași efecte ca în poeziile lui Eminescu: dezamăgire, frustrare și izolare emoțională.
+
+</p>
+       <h3>Singurătatea → social media ≠ conexiune realǎ</h3>
+        <p style="text-align: justify; text-indent: 2em;">
+Singurătatea este una dintre cele mai profunde teme eminesciene. Chiar și în mijlocul lumii, individul rămâne izolat, incapabil să se conecteze autentic cu ceilalți.
+</p>
+ <p style="text-align: justify; text-indent: 2em;">Pentru Gen Z, paradoxul este clar: suntem mereu online, dar adesea ne simțim singuri. Like-urile și mesajele nu pot înlocui conexiunile reale. Această singurătate modernă reflectă perfect alienarea prezentă în poezia eminesciană.
+
+</p>
+
+       <h3>Geniul neînțeles → ,,you're too much /too different"</h3>
+        <p style="text-align: justify; text-indent: 2em;">
+La Eminescu, omul profund, sensibil sau genial este adesea neînțeles și marginalizat. Diferența devine un motiv de excludere.
+
+ <p style="text-align: justify; text-indent: 2em;">Astăzi, etichetele s-au schimbat, dar fenomenul rămâne: ,,ești prea intens", ,,prea diferit", ,,prea mult". Cei care gândesc profund sau simt intens sunt adesea respinși. Genialitatea, atunci ca și acum, vine la pachet cu singurătatea.</p>
+      </article>
+
+
+      <article id="future" class="frame-art frame-wanderer">
+         <h2>„Dacă Eminescu ar vorbi azi...”</h2>
+<p style="text-align: justify; text-indent: 2em;">Dacă Mihai Eminescu ar trăi în prezent, probabil nu ar mai scrie despre luceferi și codri în aceeași formă, dar ar vorbi despre aceleași stări: singurătate, pierdere de sens, alienare.Doar contextul s-ar schimba.</p>
+        <div class="verse-box">„Trăim conectați, dar ne simțim mai singuri ca niciodată.”</div>
+        <p style="text-align: justify; text-indent: 2em;">
+Eminescu a vorbit mereu despre izolarea individului în mijlocul lumii. Astăzi, această singurătate nu mai vine din tăcere, ci din zgomotul continuu al rețelelor sociale.</p>
+
+        <div class="verse-box">„Scrollăm vieți perfecte, dar le pierdem pe ale noastre.”</div>
+        <p style="text-align: justify; text-indent: 2em;">
+Așa cum Eminescu critica aparențele și formele fără fond, lumea actuală promovează imaginea în detrimentul autenticității. Compararea constantă duce la frustrare și pierderea identității.</p>
+
+<div class="verse-box">,,Nu lipsa iubirii doare, ci lipsa sensului.”</div>
+        <p style="text-align: justify; text-indent: 2em;">
+La Eminescu, suferința nu vine doar din iubirea pierdută, ci din imposibilitatea de a găsi un sens stabil într-o lume superficială. Aceeași criză de sens este resimțită intens și de generația de azi.</p>
+
+      </article>
+
+    </main>
+
+  <aside>
+      <div class="widget">
+        <h4>Despre Blog</h4>
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSPUirbmfZjRfeuZgaf3_y6dleSXZeWrSDUb-iS1_Kood0eunL-fGgO-tlfUkcWIZ04Lck42w&s" class="author-img">
+        <p style="text-align: justify; text-indent: 2em;">
+Un spațiu dedicat explorării operei și personalității lui Mihai Eminescu dintr-o perspectivă modernă și accesibilă. Aici vei găsi analize literare, articole de jurnalism și conexiuni neașteptate între cultura clasică și realitatea de astăzi.</p>
+      </div>
+
+      <div class="widget">
+        <h4>Newsletter</h4>
+        <p style="text-align: justify; text-indent: 2em;">
+Abonează-te pentru ediții săptămânale despre cultura clasică.</p>
+        <input type="email" class="news-input" placeholder="Emailul tău...">
+        <button class="news-btn">ABONEAZĂ-TE</button>
+      </div>
+
+ <div class="widget">
+        <h4>Propune o temă</h4>
+        <p style="text-align: justify; text-indent: 2em;">
+Ai o idee sau un subiect preferat? Spune-mi despre ce ai vrea să citești în edițiile următoare.</p>
+        <input type="email" class="news-input" placeholder="Ideea ta...">
+        <button class="news-btn">TRIMITE</button>
+      </div>
+
+      <div class="widget">
+        <h4>Categorii</h4>
+        <ul style="list-style: none; padding: 0; line-height: 2;">
+          <li>• Poezie & Filosofie</li>
+          <li>• Jurnalism Politic</li>
+          <li>• Muzică & Cultură</li>
+          <li>• Societatea Modernă</li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+
+  <footer>
+    <p>&copy; 2026 Perspective Literare | Autor: Sărbușcă Luca Andrei</p>
+  </footer>
+
+</body>
+</html>
